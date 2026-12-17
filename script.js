@@ -19,6 +19,10 @@ const formView = document.getElementById("formView");
 const loadingView = document.getElementById("loadingView");
 const onboardingShell = document.getElementById("onboardingShell");
 
+const departmentSelect = document.getElementById("department");
+const otherDepartmentField = document.getElementById("otherDepartmentField");
+const otherDepartmentInput = document.getElementById("otherDepartment");
+
 const resumeInput = document.getElementById("resume");
 const resumeDropzone = document.getElementById("resumeDropzone");
 const resumeFileName = document.getElementById("resumeFileName");
@@ -75,6 +79,19 @@ function formatFileSize(bytes) {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
+
+// Show/hide custom department input when "Other" is selected
+departmentSelect.addEventListener("change", () => {
+  const isOther = departmentSelect.value === "other";
+  otherDepartmentField.hidden = !isOther;
+  otherDepartmentInput.required = isOther;
+  if (isOther) {
+    otherDepartmentInput.focus();
+  } else {
+    otherDepartmentInput.value = "";
+    setFieldError("otherDepartment", "");
+  }
+});
 
 // Update resume dropzone display when a file is chosen
 resumeInput.addEventListener("change", () => {
@@ -144,6 +161,17 @@ function validateForm() {
       valid = false;
       if (!firstInvalid) firstInvalid = el;
     }
+  }
+
+  if (departmentSelect.value === "other") {
+    const customOk = otherDepartmentInput.value.trim().length > 0;
+    setFieldError("otherDepartment", customOk ? "" : "Please enter your department.");
+    if (!customOk) {
+      valid = false;
+      if (!firstInvalid) firstInvalid = otherDepartmentInput;
+    }
+  } else {
+    setFieldError("otherDepartment", "");
   }
 
   if (!resumeInput.files || resumeInput.files.length === 0) {
