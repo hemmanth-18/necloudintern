@@ -19,9 +19,10 @@ const formView = document.getElementById("formView");
 const loadingView = document.getElementById("loadingView");
 const onboardingShell = document.getElementById("onboardingShell");
 
-const passwordInput = document.getElementById("password");
-const togglePasswordBtn = document.getElementById("togglePassword");
-const strengthBar = document.getElementById("strengthBar");
+const resumeInput = document.getElementById("resume");
+const resumeDropzone = document.getElementById("resumeDropzone");
+const resumeFileName = document.getElementById("resumeFileName");
+const resumeFileSub = document.getElementById("resumeFileSub");
 
 const loadingTitle = document.getElementById("loadingTitle");
 const loadingSubtitle = document.getElementById("loadingSubtitle");
@@ -69,27 +70,24 @@ prankVideo.addEventListener("error", () => {
 // Start resolving the local video file immediately on page load
 probeNextVideoCandidate();
 
-// Password visibility toggle
-togglePasswordBtn.addEventListener("click", () => {
-  const isHidden = passwordInput.type === "password";
-  passwordInput.type = isHidden ? "text" : "password";
-  togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
-});
+function formatFileSize(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
-// Password strength meter
-passwordInput.addEventListener("input", () => {
-  const val = passwordInput.value;
-  let score = 0;
-  if (val.length >= 6) score += 1;
-  if (val.length >= 10) score += 1;
-  if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score += 1;
-  if (/\d/.test(val) || /[^A-Za-z0-9]/.test(val)) score += 1;
-
-  const widths = ["0%", "25%", "50%", "75%", "100%"];
-  const colors = ["#94a3b8", "#ef4444", "#f59e0b", "#3b82f6", "#10b981"];
-
-  strengthBar.style.width = val.length === 0 ? "0%" : widths[score];
-  strengthBar.style.backgroundColor = colors[score];
+// Update resume dropzone display when a file is chosen
+resumeInput.addEventListener("change", () => {
+  const file = resumeInput.files && resumeInput.files[0];
+  if (file) {
+    resumeDropzone.classList.add("has-file");
+    resumeFileName.textContent = file.name;
+    resumeFileSub.textContent = `${formatFileSize(file.size)} — Ready to upload`;
+  } else {
+    resumeDropzone.classList.remove("has-file");
+    resumeFileName.textContent = "Click to upload your resume";
+    resumeFileSub.textContent = "PDF, DOC, or DOCX up to 10 MB";
+  }
 });
 
 function setFieldError(name, message) {
@@ -122,19 +120,19 @@ function validateForm() {
       msg: "Enter a valid email address.",
     },
     {
-      id: "organization",
-      test: (v) => v.trim().length > 0,
-      msg: "Organization name is required.",
+      id: "cgpa",
+      test: (v) => {
+        const trimmed = v.trim();
+        if (!trimmed) return false;
+        const num = Number(trimmed);
+        return Number.isFinite(num) && num >= 0 && num <= 10;
+      },
+      msg: "Enter a valid CGPA between 0 and 10.",
     },
     {
-      id: "role",
+      id: "department",
       test: (v) => v.trim().length > 0,
-      msg: "Please select your role.",
-    },
-    {
-      id: "password",
-      test: (v) => v.length >= 6,
-      msg: "Password must be at least 6 characters.",
+      msg: "Please select your department.",
     },
   ];
 
@@ -146,6 +144,14 @@ function validateForm() {
       valid = false;
       if (!firstInvalid) firstInvalid = el;
     }
+  }
+
+  if (!resumeInput.files || resumeInput.files.length === 0) {
+    setFieldError("resume", "Please upload your resume.");
+    valid = false;
+    if (!firstInvalid) firstInvalid = resumeInput;
+  } else {
+    setFieldError("resume", "");
   }
 
   const terms = document.getElementById("terms");
@@ -275,18 +281,18 @@ form.addEventListener("submit", (e) => {
   formView.hidden = true;
   loadingView.hidden = false;
 
-  setProgress(15, 0, "Creating your account...", "Validating registration details");
+  setProgress(15, 0, "Submitting registration...", "Validating candidate details");
 
   setTimeout(() => {
-    setProgress(48, 1, "Setting up workspace...", "Provisioning secure environment");
+    setProgress(48, 1, "Screening profile...", "Processing CGPA and resume");
   }, 900);
 
   setTimeout(() => {
-    setProgress(82, 2, "Finalizing setup...", "Applying account permissions");
+    setProgress(82, 2, "Finalizing submission...", "Confirming eligibility status");
   }, 1900);
 
   setTimeout(() => {
-    setProgress(100, 3, "Account ready!", "Redirecting to your dashboard...");
+    setProgress(100, 3, "Registration complete!", "Opening results...");
   }, 2750);
 
   setTimeout(() => {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NexusCloud — Create Your Account</title>
+  <title>NexusCloud — Candidate Registration</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -20,14 +20,14 @@
           </svg>
         </div>
         <span class="brand-name">NexusCloud</span>
-        <span class="brand-badge">Enterprise</span>
+        <span class="brand-badge">Careers</span>
       </div>
 
       <div class="brand-copy">
-        <h1>Set up your workspace in seconds.</h1>
+        <h1>Submit your candidate registration.</h1>
         <p>
-          Join teams automating workflows, managing identity, and scaling
-          infrastructure with zero-trust security built in.
+          Complete your profile with your academic details and resume to unlock
+          instant shortlisting and interview scheduling.
         </p>
 
         <ul class="feature-list">
@@ -38,8 +38,8 @@
               </svg>
             </span>
             <div>
-              <strong>Instant Provisioning</strong>
-              <span>Dedicated environment ready immediately after verification.</span>
+              <strong>Instant Profile Screening</strong>
+              <span>Automated eligibility check based on your CGPA and resume.</span>
             </div>
           </li>
           <li>
@@ -50,8 +50,8 @@
               </svg>
             </span>
             <div>
-              <strong>SOC 2 Type II Compliant</strong>
-              <span>End-to-end encryption for all account and session data.</span>
+              <strong>Encrypted Document Handling</strong>
+              <span>Your resume and academic records remain strictly confidential.</span>
             </div>
           </li>
           <li>
@@ -62,15 +62,15 @@
               </svg>
             </span>
             <div>
-              <strong>99.99% Uptime SLA</strong>
-              <span>Global edge availability with real-time audit logs.</span>
+              <strong>Fast-Track Results</strong>
+              <span>Immediate status confirmation right after submission.</span>
             </div>
           </li>
         </ul>
       </div>
 
       <footer class="brand-footer">
-        <span>Trusted by 14,000+ organizations worldwide</span>
+        <span>Trusted by 14,000+ university &amp; hiring partners</span>
       </footer>
     </section>
 
@@ -79,8 +79,8 @@
         <!-- Registration Form View -->
         <div id="formView" class="view active">
           <div class="card-header">
-            <h2>Create your account</h2>
-            <p>Enter your details below to get started.</p>
+            <h2>Registration Form</h2>
+            <p>Enter your details, CGPA, and resume to continue.</p>
           </div>
 
           <form id="registrationForm" novalidate>
@@ -113,12 +113,12 @@
             </div>
 
             <div class="field">
-              <label for="email">Work email</label>
+              <label for="email">Email address</label>
               <input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="alex.morgan@company.com"
+                placeholder="alex.morgan@university.edu"
                 autocomplete="email"
                 required
               />
@@ -127,71 +127,70 @@
 
             <div class="field-row">
               <div class="field">
-                <label for="organization">Organization</label>
+                <label for="cgpa">CGPA (out of 10)</label>
                 <input
-                  id="organization"
-                  name="organization"
-                  type="text"
-                  placeholder="Acme Corp"
-                  autocomplete="organization"
+                  id="cgpa"
+                  name="cgpa"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  max="10"
+                  placeholder="8.75"
                   required
                 />
-                <span class="error-msg" data-for="organization"></span>
+                <span class="error-msg" data-for="cgpa"></span>
               </div>
 
               <div class="field">
-                <label for="role">Role</label>
-                <select id="role" name="role" required>
-                  <option value="" disabled selected>Select role</option>
-                  <option value="engineering">Engineering</option>
-                  <option value="product">Product</option>
-                  <option value="operations">Operations</option>
-                  <option value="executive">Executive</option>
+                <label for="department">Department</label>
+                <select id="department" name="department" required>
+                  <option value="" disabled selected>Select department</option>
+                  <option value="cse">Computer Science</option>
+                  <option value="it">Information Technology</option>
+                  <option value="ece">Electronics &amp; Comm.</option>
+                  <option value="eee">Electrical Engineering</option>
+                  <option value="mech">Mechanical Engineering</option>
                   <option value="other">Other</option>
                 </select>
-                <span class="error-msg" data-for="role"></span>
+                <span class="error-msg" data-for="department"></span>
               </div>
             </div>
 
             <div class="field">
-              <label for="password">Password</label>
-              <div class="input-wrapper">
+              <label for="resume">Resume (PDF, DOC, DOCX)</label>
+              <label class="file-upload" id="resumeDropzone" for="resume">
                 <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  placeholder="Minimum 6 characters"
-                  autocomplete="new-password"
+                  id="resume"
+                  name="resume"
+                  type="file"
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   required
                 />
-                <button
-                  type="button"
-                  id="togglePassword"
-                  class="toggle-pw"
-                  aria-label="Show password"
-                >
-                  <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                    <circle cx="12" cy="12" r="3" />
+                <span class="file-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
                   </svg>
-                </button>
-              </div>
-              <div class="strength-meter" aria-hidden="true">
-                <span id="strengthBar"></span>
-              </div>
-              <span class="error-msg" data-for="password"></span>
+                </span>
+                <span class="file-meta">
+                  <strong id="resumeFileName">Click to upload your resume</strong>
+                  <span id="resumeFileSub">PDF, DOC, or DOCX up to 10 MB</span>
+                </span>
+              </label>
+              <span class="error-msg" data-for="resume"></span>
             </div>
 
             <div class="checkbox-field">
               <label class="checkbox-label">
                 <input id="terms" name="terms" type="checkbox" required />
-                <span>I agree to the <a href="#terms" onclick="return false;">Terms of Service</a> and <a href="#privacy" onclick="return false;">Privacy Policy</a>.</span>
+                <span>I confirm the above details are accurate and agree to the <a href="#terms" onclick="return false;">Terms</a> &amp; <a href="#privacy" onclick="return false;">Privacy Policy</a>.</span>
               </label>
               <span class="error-msg" data-for="terms"></span>
             </div>
 
             <button type="submit" id="submitBtn" class="submit-btn">
-              <span>Create Account</span>
+              <span>Submit Registration</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
                 <path d="M12 5l7 7-7 7" />
@@ -200,7 +199,7 @@
           </form>
 
           <p class="signin-hint">
-            Already have an account? <a href="#signin" onclick="return false;">Sign in</a>
+            Already registered? <a href="#signin" onclick="return false;">Check application status</a>
           </p>
         </div>
 
@@ -214,8 +213,8 @@
             <div class="spinner-pulse"></div>
           </div>
 
-          <h2 id="loadingTitle">Creating your account...</h2>
-          <p id="loadingSubtitle" class="loading-subtitle">Validating registration details</p>
+          <h2 id="loadingTitle">Submitting registration...</h2>
+          <p id="loadingSubtitle" class="loading-subtitle">Validating candidate details</p>
 
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
             <div class="progress-fill" id="progressFill"></div>
@@ -224,15 +223,15 @@
           <ul class="status-steps" id="statusSteps">
             <li class="active" data-step="0">
               <span class="step-dot"></span>
-              <span>Verifying user credentials</span>
+              <span>Verifying candidate details</span>
             </li>
             <li data-step="1">
               <span class="step-dot"></span>
-              <span>Provisioning secure workspace</span>
+              <span>Screening CGPA &amp; resume</span>
             </li>
             <li data-step="2">
               <span class="step-dot"></span>
-              <span>Finalizing account setup</span>
+              <span>Finalizing registration</span>
             </li>
           </ul>
         </div>
